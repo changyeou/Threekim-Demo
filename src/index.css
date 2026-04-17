@@ -1,0 +1,88 @@
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Inter:wght@400;500;600;700;800&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #0A0A0A;
+  --color-accent: #D4AF37;
+  --color-accent-dark: #B8860B;
+  --color-text-dark: #1A1A1A;
+  --color-text-light: #444444; /* Darker for better legibility */
+  --color-bg-light: #F8F9FA; /* More standard corporate off-white */
+  
+  --font-sans: 'Inter', system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+  --font-mono: 'JetBrains Mono', SFMono-Regular, Consolas, Liberation Mono, monospace;
+}
+
+@layer base {
+  body {
+    @apply bg-white text-primary font-sans antialiased;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11"; /* Inter legibility enhancements */
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    @apply tracking-tight font-bold;
+  }
+
+  p {
+    @apply leading-relaxed;
+  }
+  
+/* Solid Industrial Lockdown */
+  * {
+    border-radius: 0 !important;
+  }
+}
+
+.corporate-block-dark {
+  @apply bg-primary text-white py-32 border-b-4 border-accent relative overflow-hidden;
+}
+
+.corporate-block-light {
+  @apply bg-bg-light text-primary py-32 border-b-2 border-primary relative;
+}
+
+.corporate-block-accent {
+  @apply bg-accent text-primary py-32 border-b-4 border-primary relative;
+}
+
+.corporate-block-gold-white {
+  @apply bg-accent text-white py-32 border-b-4 border-primary relative;
+}
+
+.industrial-divider {
+  @apply h-1 w-full bg-accent relative;
+}
+
+.technical-border {
+  border: 1px solid #D4AF37;
+}
+
+.technical-border-dashed {
+  border: 1px dashed #D4AF37;
+}
+
+.card-shadow {
+  box-shadow: 12px 12px 0px #0A0A0A;
+}
+
+.card-shadow-gold {
+  box-shadow: 12px 12px 0px #D4AF37;
+}
+
+.text-gold {
+  color: #D4AF37;
+}
+
+/* Industrial Pattern */
+.bg-grid-industrial {
+  background-image: 
+    linear-gradient(rgba(0, 0, 0, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 0, 0, 0.03) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+.metal-texture {
+  background-color: #0A0A0A;
+  background-image: radial-gradient(circle at 2px 2px, rgba(212, 175, 55, 0.05) 1px, transparent 0);
+  background-size: 24px 24px;
+}
