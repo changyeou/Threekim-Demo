@@ -18,7 +18,7 @@ import { SERVICES, PROJECTS } from './constants';
 
 const Logo = () => (
   <div className="flex items-center gap-4 group">
-    <div className="relative w-14 h-14 bg-primary flex items-center justify-center overflow-hidden border-2 border-accent">
+    <div className="relative w-14 h-14 bg-primary flex items-center justify-center overflow-hidden border-2 border-accent-dark">
       {/* Recreating the TK Monogram style from the logo */}
       <div className="relative z-10 text-accent font-extrabold text-2xl flex flex-col items-center justify-center leading-none">
         <div className="flex items-baseline">
@@ -26,16 +26,16 @@ const Logo = () => (
           <span className="font-serif -ml-1.5">K</span>
         </div>
       </div>
-      {/* Structural bars */}
+      {/* Structural bars using light/dark variations */}
       <div className="absolute inset-0 opacity-20 flex justify-center gap-1.5 py-2">
+        <div className="w-[1.5px] h-full bg-accent-light"></div>
         <div className="w-[1.5px] h-full bg-accent"></div>
-        <div className="w-[1.5px] h-full bg-accent"></div>
-        <div className="w-[1.5px] h-full bg-accent"></div>
+        <div className="w-[1.5px] h-full bg-accent-dark"></div>
       </div>
     </div>
     <div className="flex flex-col">
       <div className="flex items-center gap-2">
-         <span className="text-[11px] font-bold text-accent tracking-widest uppercase leading-none">鑫專鐵業</span>
+         <span className="text-[11px] font-bold text-accent-light tracking-widest uppercase leading-none">鑫專鐵業</span>
       </div>
       <div className="text-xl font-extrabold text-primary tracking-tight leading-none flex items-center mt-0.5">
         THREE KIM <span className="text-[7px] align-top ml-1 mt-[-6px]">INDUSTRIAL</span>
@@ -45,10 +45,11 @@ const Logo = () => (
 );
 
 const SectionHeader = ({ subtitle, title, light = false }: { subtitle: string, title: string, light?: boolean }) => (
-  <div className="space-y-4 mb-16">
+  <div className="space-y-4 mb-16 text-left">
     <div className="flex items-center gap-4">
       <div className="h-4 w-1.5 bg-accent"></div>
-      <span className={`text-[11px] uppercase tracking-widest font-bold ${light ? 'text-accent' : 'text-accent'}`}>{subtitle}</span>
+      <div className="h-4 w-0.5 bg-accent-light"></div>
+      <span className="text-[11px] uppercase tracking-widest font-bold text-accent">{subtitle}</span>
     </div>
     <h2 className={`text-5xl md:text-7xl font-extrabold tracking-tight uppercase leading-[0.9] ${light ? 'text-white' : 'text-primary'}`}>
       {title}
@@ -71,7 +72,8 @@ const PageBanner = ({ title, subtitle, image }: { title: string, subtitle: strin
       <div className="max-w-3xl space-y-6">
         <div className="inline-flex items-center gap-4">
           <div className="h-0.5 w-12 bg-accent"></div>
-          <span className="text-accent font-bold uppercase tracking-[0.4em] text-[12px]">{subtitle}</span>
+          <div className="h-0.5 w-4 bg-accent-light"></div>
+          <span className="text-accent-light font-bold uppercase tracking-[0.4em] text-[12px]">{subtitle}</span>
         </div>
         <h1 className="text-6xl md:text-8xl font-black text-white leading-[0.9] tracking-tight uppercase">
           {title}
@@ -120,7 +122,7 @@ const Navbar = ({ currentPage, setPage }: { currentPage: Page, setPage: (p: Page
           ))}
           <button 
             onClick={() => setPage('contact')}
-            className="bg-primary text-accent px-10 py-4 font-bold uppercase text-[12px] tracking-widest hover:bg-accent hover:text-primary transition-all ml-4 border-2 border-primary"
+            className="bg-gold-gradient text-primary px-10 py-4 font-bold uppercase text-[12px] tracking-widest hover:brightness-110 active:scale-95 transition-all ml-4 border-2 border-primary shadow-[4px_4px_0px_#0A0A0A]"
           >
             Inquiry Center
           </button>
@@ -171,16 +173,16 @@ const Footer = ({ setPage }: { setPage: (p: Page) => void }) => (
         </p>
       </div>
       <div>
-        <h4 className="font-bold text-accent uppercase text-[11px] tracking-widest mb-6">Directory</h4>
+        <h4 className="font-bold text-accent-light uppercase text-[11px] tracking-widest mb-6 underline decoration-accent/30 decoration-2 underline-offset-8">Directory</h4>
         <ul className="space-y-3 text-gray-500 text-[11px] uppercase tracking-widest">
-          <li><button onClick={() => setPage('home')} className="hover:text-accent transition-colors underline decoration-accent/30 underline-offset-4">Home</button></li>
-          <li><button onClick={() => setPage('about')} className="hover:text-accent transition-colors underline decoration-accent/30 underline-offset-4">Company</button></li>
-          <li><button onClick={() => setPage('services')} className="hover:text-accent transition-colors underline decoration-accent/30 underline-offset-4">Our Products</button></li>
-          <li><button onClick={() => setPage('projects')} className="hover:text-accent transition-colors underline decoration-accent/30 underline-offset-4">Portfolio</button></li>
+          <li><button onClick={() => setPage('home')} className="hover:text-accent transition-colors underline decoration-accent-light/30 underline-offset-4">Home</button></li>
+          <li><button onClick={() => setPage('about')} className="hover:text-accent transition-colors underline decoration-accent-light/30 underline-offset-4">Company</button></li>
+          <li><button onClick={() => setPage('services')} className="hover:text-accent transition-colors underline decoration-accent-light/30 underline-offset-4">Our Products</button></li>
+          <li><button onClick={() => setPage('projects')} className="hover:text-accent transition-colors underline decoration-accent-light/30 underline-offset-4">Portfolio</button></li>
         </ul>
       </div>
       <div>
-        <h4 className="font-bold text-accent uppercase text-[11px] tracking-widest mb-6">Specializations</h4>
+        <h4 className="font-bold text-accent-light uppercase text-[11px] tracking-widest mb-6 underline decoration-accent/30 decoration-2 underline-offset-8">Specializations</h4>
         <ul className="space-y-3 text-gray-500 text-[11px] uppercase tracking-widest">
           <li>Aluminium Entry Gates</li>
           <li>Autogate Automation</li>
@@ -189,7 +191,7 @@ const Footer = ({ setPage }: { setPage: (p: Page) => void }) => (
         </ul>
       </div>
       <div>
-        <h4 className="font-bold text-accent uppercase text-[11px] tracking-widest mb-6">Contact Unit</h4>
+        <h4 className="font-bold text-accent-light uppercase text-[11px] tracking-widest mb-6 underline decoration-accent/30 decoration-2 underline-offset-8">Contact Unit</h4>
         <div className="space-y-4 text-gray-500 text-[11px] tracking-widest uppercase">
           <div className="flex gap-3">
             <MapPin size={14} className="text-accent flex-shrink-0" />
@@ -254,13 +256,13 @@ const Home = ({ setPage }: { setPage: (p: Page) => void }) => {
             <div className="flex flex-wrap gap-6 pt-10">
               <button 
                 onClick={() => setPage('contact')}
-                className="bg-accent text-primary px-14 py-6 font-bold uppercase text-[12px] tracking-[0.3em] hover:bg-white transition-all shadow-2xl"
+                className="bg-gold-gradient text-primary px-14 py-6 font-bold uppercase text-[12px] tracking-[0.3em] hover:brightness-110 active:scale-95 transition-all shadow-[8px_8px_0px_#0A0A0A] border-2 border-primary"
               >
                 Inquiry Unit
               </button>
               <button 
                 onClick={() => setPage('services')}
-                className="border-2 border-white text-white px-14 py-6 font-bold uppercase text-[12px] tracking-[0.3em] hover:bg-white hover:text-primary transition-all"
+                className="border-2 border-white text-white px-14 py-6 font-bold uppercase text-[12px] tracking-[0.3em] hover:bg-gold-gradient hover:text-primary hover:border-primary transition-all"
               >
                 Product Archive
               </button>
@@ -271,15 +273,15 @@ const Home = ({ setPage }: { setPage: (p: Page) => void }) => {
         {/* Technical Data Overlay */}
         <div className="absolute bottom-12 left-4 md:left-8 flex gap-12 font-bold text-white/40 text-[10px] uppercase tracking-widest hidden md:flex">
           <div className="flex flex-col">
-            <span className="text-accent mb-1">TRANSMISSION</span>
+            <span className="text-accent mb-1 border-b border-accent-dark/30 pb-0.5">TRANSMISSION</span>
             <span>ENCRYPTED_RF</span>
           </div>
           <div className="flex flex-col">
-            <span className="text-accent mb-1">POWER_STAG</span>
+            <span className="text-accent-light mb-1 border-b border-accent-dark/30 pb-0.5">POWER_STAG</span>
             <span>230V / 24V_DC</span>
           </div>
           <div className="flex flex-col">
-            <span className="text-accent mb-1">CYCLE_LOG</span>
+            <span className="text-accent-dark mb-1 border-b border-accent-dark/30 pb-0.5">CYCLE_LOG</span>
             <span>500K_TESTED</span>
           </div>
         </div>
@@ -349,7 +351,7 @@ const Home = ({ setPage }: { setPage: (p: Page) => void }) => {
                    onClick={() => setPage('services')}
                    className="text-accent font-bold uppercase text-[11px] tracking-widest flex items-center gap-2 group-hover:translate-x-2 transition-transform"
                  >
-                   Technical Registry <ArrowRight size={14} />
+                   Technical Registry <ArrowRight size={14} className="group-hover:translate-x-2 transition-transform" />
                  </button>
               </div>
             ))}
@@ -407,7 +409,7 @@ const About = () => {
               </div>
             </div>
             <div className="lg:col-span-5 space-y-8">
-               <div className="relative border-4 border-primary p-2 contrast-110 brightness-100 shadow-[20px_20px_0px_#D4AF37]">
+               <div className="relative border-4 border-primary p-2 contrast-110 brightness-100 shadow-[20px_20px_0px_#fce49b]">
                   <img src="input_file_6.png" alt="Fabrication Unit" className="w-full h-[500px] object-cover" />
                </div>
                <div className="grid grid-cols-2 gap-4">
@@ -485,16 +487,16 @@ const ServicesPage = () => {
       <section className="corporate-block-light">
          <div className="max-w-7xl mx-auto px-4 md:px-8 space-y-16">
             {SERVICES.map((service, i) => (
-              <div key={service.id} className="bg-white p-12 md:p-16 border-2 border-primary group hover:bg-primary transition-all duration-700 grid lg:grid-cols-12 gap-16 items-center relative overflow-hidden shadow-[15px_15px_0px_#0A0A0A] hover:shadow-none">
+              <div key={service.id} className="bg-white p-12 md:p-16 border-2 border-primary group hover:bg-primary transition-all duration-700 grid lg:grid-cols-12 gap-16 items-center relative overflow-hidden shadow-[15px_15px_0px_#dab978] hover:shadow-none">
                   <div className="lg:col-span-5 space-y-10">
-                     <div className="text-accent group-hover:text-white transition-colors">
+                     <div className="text-accent group-hover:text-accent-light transition-colors">
                         {service.id.includes('gate') && <ShieldCheck size={64} />}
                         {service.id.includes('auto') && <Settings2 size={64} />}
                         {service.id.includes('steel') && <Factory size={64} />}
                         {service.id.includes('awn') && <Hammer size={64} />}
                      </div>
                      <div className="space-y-4">
-                        <span className="text-[12px] font-bold text-accent uppercase tracking-[0.4em]">UNIT_CLASS: {service.id.toUpperCase()}</span>
+                        <span className="text-[12px] font-bold text-accent-dark uppercase tracking-[0.4em]">UNIT_CLASS: {service.id.toUpperCase()}</span>
                         <h2 className="text-5xl font-extrabold tracking-tight text-primary group-hover:text-accent transition-all uppercase leading-none">{service.title}</h2>
                      </div>
                   </div>
@@ -503,7 +505,7 @@ const ServicesPage = () => {
                         {service.longDescription}
                      </p>
                      <div className="flex gap-4">
-                        <button className="bg-primary text-accent px-10 py-5 font-bold uppercase text-[11px] tracking-widest group-hover:bg-accent group-hover:text-primary transition-all border-2 border-primary">
+                        <button className="bg-gold-gradient text-primary px-10 py-5 font-bold uppercase text-[11px] tracking-widest group-hover:scale-105 transition-all border-2 border-primary shadow-[4px_4px_0px_#0A0A0A]">
                            Technical Inquiry
                         </button>
                      </div>
@@ -538,7 +540,7 @@ const ServicesPage = () => {
                <img src="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&q=80&w=400" className="aspect-video object-cover" />
                <img src="https://images.unsplash.com/photo-1513828583688-c52646db42da?auto=format&fit=crop&q=80&w=400" className="aspect-video object-cover" />
             </div>
-            <button className="bg-accent text-primary px-20 py-7 font-bold uppercase text-[14px] tracking-widest hover:bg-white transition-all shadow-2xl relative z-10">
+            <button className="bg-gold-gradient text-primary px-20 py-7 font-bold uppercase text-[14px] tracking-widest hover:brightness-110 active:scale-95 transition-all shadow-[12px_12px_0px_#0A0A0A] relative z-10 border-2 border-primary">
                Contact Draftsman
             </button>
          </div>
@@ -589,13 +591,13 @@ const ProjectsPage = () => {
                     <div className="absolute top-6 right-6 bg-accent text-primary px-4 py-2 text-[10px] font-bold uppercase tracking-widest shadow-xl">LOG_REF: {project.id.toUpperCase()}</div>
                   </div>
                   <div className="space-y-4">
-                     <span className="text-[12px] font-bold text-accent uppercase tracking-[0.3em] block">{project.category}</span>
+                     <span className="text-[12px] font-bold text-accent-light uppercase tracking-[0.3em] block">{project.category}</span>
                      <h3 className="text-3xl font-extrabold text-primary tracking-tight uppercase group-hover:text-white transition-colors leading-[0.9]">{project.title}</h3>
                      <p className="text-gray-500 group-hover:text-gray-400 text-[11px] uppercase tracking-widest leading-relaxed font-medium">{project.description}</p>
                   </div>
                   <div className="mt-8 pt-8 border-t border-primary/10 group-hover:border-white/10 flex justify-between items-center">
-                     <span className="text-accent font-bold text-[11px] uppercase tracking-widest">Case Study</span>
-                     <ArrowRight size={20} className="text-accent group-hover:translate-x-4 transition-transform" />
+                     <span className="text-accent font-bold text-[11px] uppercase tracking-widest group-hover:text-accent-light transition-colors">Case Study</span>
+                     <ArrowRight size={20} className="text-accent group-hover:text-accent-light group-hover:translate-x-4 transition-transform transition-colors" />
                   </div>
                 </div>
               ))}
@@ -709,7 +711,7 @@ const ContactPage = () => {
                         <label className="text-[10px] font-bold uppercase text-gray-500 tracking-widest">Transmission Email</label>
                         <input 
                           type="email" 
-                          className="w-full border-2 border-primary/10 p-4 focus:border-accent focus:bg-accent/5 outline-none transition-all uppercase font-bold text-sm" 
+                          className="w-full border-2 border-primary/10 p-4 focus:border-accent-light focus:bg-accent/5 outline-none transition-all uppercase font-bold text-sm" 
                           placeholder="REPLY_POINT@EMAIL.COM" 
                         />
                      </div>
@@ -736,7 +738,7 @@ const ContactPage = () => {
                         ></textarea>
                      </div>
 
-                     <button className="w-full bg-primary text-accent py-5 font-black uppercase text-[12px] tracking-[0.4em] hover:bg-accent hover:text-primary transition-all border-4 border-primary shadow-xl">
+                     <button className="w-full bg-gold-gradient text-primary py-5 font-black uppercase text-[12px] tracking-[0.4em] hover:brightness-110 active:scale-95 transition-all border-4 border-primary shadow-xl">
                         Transmit Proposal
                      </button>
                   </form>
@@ -775,7 +777,7 @@ export default function App() {
       <div className="md:hidden fixed bottom-6 left-6 right-6 z-40">
         <button 
           onClick={() => setPage('contact')}
-          className="w-full bg-accent text-primary py-5 font-black uppercase text-[10px] tracking-[0.3em] shadow-2xl border border-primary/20"
+          className="w-full bg-gold-gradient text-primary py-5 font-black uppercase text-[10px] tracking-[0.3em] shadow-2xl border-2 border-primary"
         >
           Request Quote
         </button>

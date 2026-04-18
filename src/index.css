@@ -3,8 +3,9 @@
 
 @theme {
   --color-primary: #0A0A0A;
-  --color-accent: #D4AF37;
-  --color-accent-dark: #B8860B;
+  --color-accent-light: #fce49b;
+  --color-accent: #e6c580;
+  --color-accent-dark: #dab978;
   --color-text-dark: #1A1A1A;
   --color-text-light: #444444; /* Darker for better legibility */
   --color-bg-light: #F8F9FA; /* More standard corporate off-white */
@@ -54,11 +55,11 @@
 }
 
 .technical-border {
-  border: 1px solid #D4AF37;
+  border: 1px solid #e6c580;
 }
 
 .technical-border-dashed {
-  border: 1px dashed #D4AF37;
+  border: 1px dashed #e6c580;
 }
 
 .card-shadow {
@@ -66,11 +67,20 @@
 }
 
 .card-shadow-gold {
-  box-shadow: 12px 12px 0px #D4AF37;
+  box-shadow: 12px 12px 0px #dab978;
 }
 
 .text-gold {
-  color: #D4AF37;
+  color: #e6c580;
+}
+
+.bg-gold-gradient {
+  background: linear-gradient(135deg, #fce49b 0%, #e6c580 50%, #dab978 100%);
+}
+
+.border-gold-gradient {
+  border-image-source: linear-gradient(135deg, #fce49b 0%, #e6c580 50%, #dab978 100%);
+  border-image-slice: 1;
 }
 
 /* Industrial Pattern */
@@ -83,6 +93,8 @@
 
 .metal-texture {
   background-color: #0A0A0A;
-  background-image: radial-gradient(circle at 2px 2px, rgba(212, 175, 55, 0.05) 1px, transparent 0);
-  background-size: 24px 24px;
+  background-image: 
+    radial-gradient(circle at 2px 2px, rgba(230, 197, 128, 0.05) 1px, transparent 0),
+    linear-gradient(to bottom, rgba(252, 228, 155, 0.02), transparent);
+  background-size: 24px 24px, 100% 100%;
 }
